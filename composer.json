@@ -1,0 +1,31 @@
+{
+    "name": "yilmazmurad/cachefresh",
+    "description": "Zero-dependency RFC 9111 HTTP caching toolkit for PHP 8.3+: Cache-Control parse/build, age and freshness calculation, storability checks, stale-while-revalidate / stale-if-error decisions.",
+    "type": "library",
+    "license": "MIT",
+    "keywords": ["http", "cache", "cache-control", "rfc9111", "rfc5861", "freshness", "age", "expires", "stale-while-revalidate", "http-date"],
+    "authors": [{"name": "Murat Yılmaz", "homepage": "https://github.com/yilmazmurad"}],
+    "require": {
+        "php": "^8.3"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^12.0",
+        "phpstan/phpstan": "^2.1",
+        "phpstan/phpstan-phpunit": "^2.0",
+        "friendsofphp/php-cs-fixer": "^3.64"
+    },
+    "autoload": {"psr-4": {"Yilmazmurad\\CacheFresh\\": "src/"}},
+    "autoload-dev": {"psr-4": {"Yilmazmurad\\CacheFresh\\Tests\\": "tests/"}},
+    "scripts": {
+        "test": "phpunit",
+        "analyse": "phpstan analyse --no-progress",
+        "lint": "php-cs-fixer fix --dry-run --diff",
+        "fix": "php-cs-fixer fix",
+        "ci": ["@lint", "@analyse", "@test"]
+    },
+    "config": {"sort-packages": true,
+        "platform": {
+            "php": "8.3.0"
+        }},
+    "minimum-stability": "stable"
+}
